@@ -1,0 +1,6 @@
+# Export Settings (used in exporter functions if applciable etc) -> Big if for now
+format: "shapefile"       # Output type: "shapefile" or "geojson" (driver for to_file)
+crs: "EPSG:4326"          # Coordinate reference system (WGS84 for GPS lat/lon)
+per_video: true           # Separate files per video (true) or merged (false; e.g., all_detections.shp)
+include_gps: true         # Add GPS fields to GeoDataFrame (lat/lon as Point geometry)
+images : false          # print photos?

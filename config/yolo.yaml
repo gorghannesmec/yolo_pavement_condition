@@ -1,0 +1,67 @@
+detection:
+  detection_model: C:/Users/gc2647960/OneDrive - Surbana Jurong Private Limited/Projects/N0125 MR118 RA-Maintenance/TrainedModels/RDD2025V4.pt  # Main YOLO detection model path C:/Scripts/Model-Exported/RDD2025V3-2025xl.engine
+  conf_threshold: 0.5  # YOLO confidence threshold (for det_model.track)
+  imgsz: [1536, 2720]  # Input image size [width, height] (for det_model.track)
+  vid_stride: 10  # Frame skip interval
+  batch_size: 4  # Batch size for inference
+  tracker_yaml: "tracking/botsort.yaml"  # Tracker config path
+  defect_classes: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]  # List of defect class IDs to filter
+  class_name:  # Mapping class_id to name
+    0: "Crack longitudinal"
+    1: "Crack longitudinal mechanical"
+    2: "Crack transverse"
+    3: "Crack transverse mechanical"
+    4: "Crack crocodile"
+    5: "Pothole"
+    6: "Road marking blur"
+    7: "Line marking blur"
+    8: "Manhole"
+    9: "Edge break"
+    10: "Edge drop"
+    11: "Edge repair"
+    12: "Rutting"
+    13: "Shoving"
+    14: "Pumping"
+    15: "Patching"
+    16: "Ravelling"
+    17: "Encroachment bush"
+    18: "Encroachment sand"
+    19: "Block crack"
+    20: "Undulations"
+    21: "Texture"
+    22: "Voids"
+    23: "Aggregate loss"
+    24: "Bleeding"
+    25: "Pitting" 
+    26: "Eroded washaway"
+    27: "Deformation of road surface"
+    28: "Stripping or breaking of seal"
+    29: "Single cracks"
+    30: "Close-spaced fine cracking or crazing"
+    31: "Stripping of seal"
+    32: "Local depressions"
+    33: "Shoulder build-up above pavement edge level"
+    34: "Tall dense grass growth"
+    35: "Worn shoulder material below pavement edge"
+    36: "Fading road sign"
+    37: "Dirty road sign"
+    38: "Bad night visibility of road markings"
+    39: "Road markings obliterated"
+    40: "Missing or damaged road studs"
+    41: "Vegetation, debris, silt and growth in drainage facilities"
+    42: "Long grass in road verges"
+    43: "Undesired vegetation trees declared as pests in undesirable position"
+    44: "Termite nest on road shoulder or in road reserve"
+    45: "New sign required or existing one missing"
+    46: "Existing signs damaged or badly deteriorated"
+    47: "Guardrail missing, or badly deteriorated"
+    48: "Litter debris"
+
+classification_models:
+  '0': Models/RDD2025V3-crack_long.pt  
+  '2': Models/RDD2025V3-crack_trans.pt  
+  '4': Models/RDD2025V3-crack_croc.pt   
+  '9': Models/RDD2025V3-edge_break.pt   
+  '10': Models/RDD2025V3-edge_drop.pt   
+  '14': Models/RDD2025V3-pumping.pt     
+

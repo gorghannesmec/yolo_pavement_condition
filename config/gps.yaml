@@ -1,0 +1,22 @@
+gps:
+  enabled: true
+  static_tags:
+    - "QuickTime:CreateDate"
+    - "QuickTime:VideoFrameRate"
+    - "GoPro:GPSDateTime"
+    
+tools:
+  exiftool_path: "C:/Software/exiftool/exiftool.exe"
+  workers: 8
+
+camera:
+  image_width: 2704
+  image_height: 1520
+  camera_matrix:
+    rows: 3
+    cols: 3
+    data: [1788, 0, 1352, 0, 1788, 760, 0, 0, 1]
+  dist_coeffs:
+    rows: 1
+    cols: 5
+    data: [-0.2583, 0.077, 0, 0, 0]

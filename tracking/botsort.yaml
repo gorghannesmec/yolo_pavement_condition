@@ -1,0 +1,22 @@
+# Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license
+
+# Default Ultralytics settings for BoT-SORT tracker when using mode="track"
+# For documentation and examples see https://docs.ultralytics.com/modes/track/
+# For BoT-SORT source code see https://github.com/NirAharon/BoT-SORT
+
+tracker_type: botsort # tracker type, ['botsort', 'bytetrack']
+track_high_thresh: 0.25 # threshold for the first association-> High confidence threshold for the first round of association. Detections with confidence above this are strongly considered for matching to existing tracks.
+track_low_thresh: 0.1 # threshold for the second association -> Lower threshold for a second round of more lenient matching.
+new_track_thresh: 0.25 # threshold for init new track if the detection does not match any tracks -> If a detection doesn't match an existing track but is above this threshold, a new track is initiated.
+track_buffer: 48 # buffer to calculate the time when to remove tracks -> works with vid_stride pref 2 to 3 s -> track_buffer = 240/10 FPS × 3 sec = 72
+match_thresh: 0.6 # threshold for matching tracks -> IOU threshold for associating detections to tracks.
+fuse_score: True # Whether to fuse confidence scores with the iou distances before matching -> Combines confidence scores with IOU scores for better association accuracy.
+# min_box_area: 10  # threshold for min box areas(for tracker evaluation, not used for now)
+
+# BoT-SORT settings
+gmc_method: sparseOptFlow # method of global motion compensation -> Uses sparse optical flow for Global Motion Compensation (GMC). Helps when the camera is moving.
+# ReID model related thresh
+proximity_thresh: 0.5 # minimum IoU for valid match with ReID -> Minimum IOU needed for a match in the ReID (appearance-based matching) step.
+appearance_thresh: 0.25 # minimum appearance similarity for ReID -> Threshold for how similar two object appearances need to be to be considered the same.
+with_reid: False # -> Disables ReID module. If your application includes frequent occlusions or visually similar objects, setting this to True and providing a suitable model may help. 
+model: auto # uses native features if detector is YOLO else yolo11n-cls.pt ->Automatically chooses the ReID model. If the detector is YOLO, it uses its features; otherwise, it falls back to yolo11n-cls.pt.

@@ -1,0 +1,12 @@
+directory:
+  input_folder: D:/2026-02-Inspections                 #Here "D:\2026-02-Inspections"
+  output_folder: E:/2026-01-Verification               #Here "E:\2026-01-Verification"
+
+project_info:
+  inspec_name: Test                                       #Here -> 
+  inspec_round: 2026-02V4                                 #Here 2025-11V4
+
+video_resume: # Will  be a db pull?
+  enabled: true 
+
+# Add verification Output as seperate from normal output -> 
